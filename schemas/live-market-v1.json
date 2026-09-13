@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/QuoteSnapshot",
+  "$defs": {
+    "InstrumentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "symbol"
+      ]
+    },
+    "Observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "provider_symbol": {
+          "type": "string"
+        },
+        "ts_event": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ts_recv": {
+          "type": "string"
+        },
+        "ts_query": {
+          "type": "string"
+        },
+        "raw_sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "provider_symbol",
+        "ts_event",
+        "ts_recv",
+        "ts_query",
+        "raw_sha256"
+      ]
+    },
+    "QuoteSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "$ref": "#/$defs/InstrumentRef"
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "last_px": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bid_px": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ask_px": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "turnover": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume_unit": {
+          "enum": [
+            "shares",
+            "contracts",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "instrument",
+        "observation",
+        "last_px",
+        "bid_px",
+        "ask_px",
+        "volume",
+        "turnover",
+        "volume_unit"
+      ]
+    },
+    "BookLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "price": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        }
+      },
+      "required": [
+        "price",
+        "quantity"
+      ]
+    },
+    "OrderBookSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "$ref": "#/$defs/InstrumentRef"
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "bids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BookLevel"
+          }
+        },
+        "asks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BookLevel"
+          }
+        },
+        "quantity_unit": {
+          "enum": [
+            "shares",
+            "contracts",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "instrument",
+        "observation",
+        "bids",
+        "asks",
+        "quantity_unit"
+      ]
+    },
+    "TradePrint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "$ref": "#/$defs/InstrumentRef"
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "price": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "sell",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "instrument",
+        "observation",
+        "price",
+        "quantity",
+        "side"
+      ]
+    },
+    "Bar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "$ref": "#/$defs/InstrumentRef"
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "interval": {
+          "enum": [
+            "1d",
+            "1m"
+          ]
+        },
+        "adjustment": {
+          "enum": [
+            "unadjusted",
+            "qfq",
+            "hfq"
+          ]
+        },
+        "open": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "high": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "low": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "close": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "volume": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume_unit": {
+          "enum": [
+            "shares",
+            "contracts",
+            "unknown"
+          ]
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "instrument",
+        "observation",
+        "start",
+        "end",
+        "interval",
+        "adjustment",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "volume_unit",
+        "complete"
+      ]
+    },
+    "ETFSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quote": {
+          "$ref": "#/$defs/QuoteSnapshot"
+        },
+        "nav": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nav_as_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "quote",
+        "nav",
+        "nav_as_of"
+      ]
+    },
+    "ProviderAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "unsupported",
+            "timeout",
+            "rate_limited",
+            "unavailable",
+            "malformed",
+            "stale"
+          ]
+        },
+        "elapsed_ms": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "outcome",
+        "elapsed_ms"
+      ]
+    },
+    "ProviderHealth": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "upstream": {
+          "type": "string"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consecutive_failures": {
+          "type": "integer"
+        },
+        "circuit_open": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "provider",
+        "upstream",
+        "capabilities",
+        "consecutive_failures",
+        "circuit_open"
+      ]
+    },
+    "QueryMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProviderAttempt"
+          }
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "attempts",
+        "provider",
+        "freshness"
+      ]
+    },
+    "ProviderConsensus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quotes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuoteSnapshot"
+          }
+        },
+        "comparable": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "quotes",
+        "comparable",
+        "reason"
+      ]
+    }
+  }
+}

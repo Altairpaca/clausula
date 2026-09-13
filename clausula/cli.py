@@ -17,6 +17,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="clausula")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    quant = subparsers.add_parser("quant")
+    quant_actions = quant.add_subparsers(dest="action", required=True)
+    for operation in ("freeze", "datasets", "factors"):
+        command = quant_actions.add_parser(operation)
+        command.add_argument("--root", required=True, help="Separate quant archive directory")
+        if operation == "freeze":
+            command.add_argument("--input", required=True, help="JSON array of canonical Bar wire objects")
+            command.add_argument("--raw-dir", required=True, help="Raw response files named by SHA256")
+        if operation != "datasets":
+            command.add_argument("--code-version", required=True)
+        if operation == "factors":
+            command.add_argument("--dataset", required=True)
+            command.add_argument("--lookback", type=int, default=20)
+            command.add_argument("--known-as-of")
+
     account = subparsers.add_parser("account")
     account_actions = account.add_subparsers(dest="action", required=True)
     create = account_actions.add_parser("create")
@@ -40,6 +55,13 @@ def main(argv=None):
 
     market = subparsers.add_parser("market")
     market_actions = market.add_subparsers(dest="action", required=True)
+    quote = market_actions.add_parser("quote")
+    quote.add_argument("symbol")
+    quote.add_argument("--timeout-seconds", type=int, default=10)
+    quote.add_argument("--max-age-seconds", type=int, default=60)
+    quote.add_argument("--provider", default="tencent-public")
+    quote.add_argument("--json", action="store_true")
+    market_actions.add_parser("provider-health")
     import_prices = market_actions.add_parser("import-prices")
     import_prices.add_argument("path")
     import_prices.add_argument("--dataset", default="daily_prices")
@@ -266,6 +288,40 @@ def main(argv=None):
     run.add_argument("--dry-run", action="store_true")
 
     args = parser.parse_args(argv)
+    if args.command == "quant":
+        from .adapters.quant_archive import QuantArchive, bars_from_wire
+        from .analytics.reference_factors import daily_factors
+        archive = QuantArchive(args.root)
+        if args.action == "datasets":
+            output = archive.list_datasets()
+        elif args.action == "freeze":
+            bars = bars_from_wire(json.loads(Path(args.input).read_text()))
+            raw = {bar.observation.raw_sha256: (Path(args.raw_dir) / bar.observation.raw_sha256).read_bytes()
+                   for bar in bars}
+            output = {"dataset_id": archive.publish(bars, raw, code_version=args.code_version)}
+        else:
+            dataset = archive.read(args.dataset)
+            output = daily_factors(dataset.bars, dataset_id=dataset.dataset_id,
+                dataset_sha256=dataset.content_sha256, code_version=args.code_version,
+                lookback=args.lookback, known_as_of=args.known_as_of)
+        print(json.dumps(output, sort_keys=True))
+        return 0
+    if args.command == "market" and args.action in {"quote", "provider-health"}:
+        from .application.live_market import MarketQueryService
+        from .adapters.market_sources.tencent import TencentQuoteProvider
+        from .capabilities.live_market import build_market_registry
+        registry = build_market_registry(MarketQueryService((TencentQuoteProvider(),)))
+        arguments = {} if args.action == "provider-health" else {
+            "symbol": args.symbol, "timeout_seconds": args.timeout_seconds,
+            "max_age_seconds": args.max_age_seconds, "provider": args.provider,
+        }
+        try:
+            output = registry.execute("market." + args.action.replace("-", "_"), arguments,
+                                      permissions={"market:read", "network:read"})
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(output, ensure_ascii=False, sort_keys=True))
+        return 1 if isinstance(output, dict) and output.get("error") else 0
     registry = build_core_registry(Store())
     if args.command == "account":
         output = registry.execute(
@@ -659,4 +715,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
