@@ -80,3 +80,13 @@ remain outstanding. No native acceleration or performance claim is made.
 Transport observation: a subsequent CLI hk02800 call returned structured timeout;
 the earlier successful direct call does not imply stable availability. Socket
 operation timeout and strict end-to-end cancellation remain distinct.
+
+## Review and regression
+
+Full local regression on the initial submitted slice: 258 passed, with exactly
+the three baseline namespace-dependent tests deselected. Review then corrected
+fractional-second interval comparison and urllib-wrapped timeout classification,
+added explicit trade quantity units and tightened generated schema patterns.
+Focused regression after review includes tests for those two fixes. Packaging is
+checked separately from source checkout tests. GitHub PR #76 contains this work;
+main and the existing release blockers remain unchanged.

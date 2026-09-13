@@ -7,7 +7,7 @@ from datetime import datetime
 from decimal import Decimal, InvalidOperation
 import hashlib
 import re
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -74,5 +74,8 @@ class TencentQuoteProvider:
                     raise ProviderError(ErrorCode.MALFORMED)
         except HTTPError as exc:
             raise ProviderError(ErrorCode.RATE_LIMITED if exc.code == 429
+                                else ErrorCode.UNAVAILABLE) from exc
+        except URLError as exc:
+            raise ProviderError(ErrorCode.TIMEOUT if isinstance(exc.reason, TimeoutError)
                                 else ErrorCode.UNAVAILABLE) from exc
         return self.parse(body, instrument, query_started=query_started, received_at=now())

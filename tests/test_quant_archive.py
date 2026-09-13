@@ -111,3 +111,10 @@ def test_cli_freeze_and_factors_without_financial_store(tmp_path, monkeypatch, c
                      '--code-version', 'test-sha', '--lookback', '2']) == 0
     result = json.loads(capsys.readouterr().out)
     assert D(result['rows'][2]['momentum_2d']) == 3
+
+
+def test_overlap_uses_instants_including_fractional_seconds(tmp_path):
+    first = replace(bars()[0], end='2026-09-01T07:00:00.100000Z')
+    second = replace(bars()[1], start='2026-09-01T07:00:00Z')
+    with pytest.raises(ValueError, match='overlapping'):
+        QuantArchive(tmp_path).publish((first, second), {HASH: RAW}, code_version='test-sha')

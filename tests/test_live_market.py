@@ -158,3 +158,13 @@ def test_actual_schema_validates_wire_payload():
     quote = QuoteSnapshot(InstrumentRef('563360.SH'), observation(), D('1.321'))
     jsonschema.Draft202012Validator.check_schema(json_schema(QuoteSnapshot))
     jsonschema.validate(wire(quote), json_schema(QuoteSnapshot))
+
+
+def test_wrapped_transport_timeout_is_classified(monkeypatch):
+    from urllib.error import URLError
+    from clausula.adapters.market_sources import tencent
+    def fail(*args, **kwargs):
+        raise URLError(TimeoutError('synthetic timeout'))
+    monkeypatch.setattr(tencent, 'urlopen', fail)
+    service = MarketQueryService((tencent.TencentQuoteProvider(),), utcnow=lambda: NOW)
+    assert service.quote('563360.SH').error == 'timeout'

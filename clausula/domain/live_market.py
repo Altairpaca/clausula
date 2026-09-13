@@ -160,11 +160,14 @@ class TradePrint:
     price: Decimal
     quantity: Decimal
     side: Literal['buy', 'sell', 'unknown'] = 'unknown'
+    quantity_unit: Literal['shares', 'contracts', 'unknown'] = 'unknown'
 
     def __post_init__(self):
         BookLevel(self.price, self.quantity)
         if self.side not in ('buy', 'sell', 'unknown'):
             raise ValueError('invalid trade side')
+        if self.quantity_unit not in ('shares', 'contracts', 'unknown'):
+            raise ValueError('invalid quantity unit')
 
 
 @dataclass(frozen=True)
@@ -281,5 +284,13 @@ def json_schema(model: type) -> dict:
             'properties': {name: project(kind) for name, kind in get_type_hints(cls).items()},
             'required': [f.name for f in fields(cls)],
         }
+    definitions['InstrumentRef']['properties']['symbol']['pattern'] = r'^([0-9]{6}\.(SH|SZ)|[0-9]{5}\.HK)$'
+    for definition in definitions.values():
+        for name, prop in definition['properties'].items():
+            if name in ('ts_event', 'ts_recv', 'ts_query', 'start', 'end', 'nav_as_of'):
+                target = prop['anyOf'][0] if 'anyOf' in prop else prop
+                target['format'] = 'date-time'
+            if name == 'raw_sha256':
+                prop['pattern'] = '^[0-9a-f]{64}$'
     return {'$schema': 'https://json-schema.org/draft/2020-12/schema',
             '$ref': f'#/$defs/{model.__name__}', '$defs': definitions}

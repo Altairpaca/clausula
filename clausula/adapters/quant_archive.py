@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal, localcontext
+from datetime import datetime
 import hashlib
 import json
 import os
@@ -81,7 +82,7 @@ class QuantArchive:
         import pyarrow.parquet as pq
         if not bars or not code_version.strip():
             raise ValueError('nonempty bars and code version required')
-        bars = tuple(sorted(bars, key=lambda b: (b.instrument.symbol, b.start)))
+        bars = tuple(sorted(bars, key=lambda b: (b.instrument.symbol, datetime.fromisoformat(b.start))))
         keys = [(b.instrument.symbol, b.start) for b in bars]
         if len(keys) != len(set(keys)):
             raise ValueError('duplicate bars require explicit revision selection')
@@ -94,7 +95,7 @@ class QuantArchive:
             raise ValueError('every bar requires its verified exact raw payload')
         # Reject overlapping intervals within an instrument.
         for a, b in zip(bars, bars[1:]):
-            if a.instrument == b.instrument and a.end > b.start:
+            if a.instrument == b.instrument and datetime.fromisoformat(a.end) > datetime.fromisoformat(b.start):
                 raise ValueError('overlapping bar intervals')
         payload = {'schema_version': '1', 'code_version': code_version,
                    'bars': wire(bars), 'research_mode': 'retrospective'}
