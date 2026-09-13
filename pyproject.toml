@@ -35,6 +35,7 @@ dependencies = []
 
 [project.optional-dependencies]
 research = ["pypdf>=5,<7"]
+quant = ["pyarrow>=19,<26"]
 
 [project.urls]
 Repository = "https://github.com/Altairpaca/clausula"
