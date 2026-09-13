@@ -36,6 +36,7 @@ dependencies = []
 [project.optional-dependencies]
 research = ["pypdf>=5,<7"]
 quant = ["pyarrow>=19,<26"]
+mcp = ["mcp>=1.30,<2"]
 
 [project.urls]
 Repository = "https://github.com/Altairpaca/clausula"
@@ -43,6 +44,7 @@ Issues = "https://github.com/Altairpaca/clausula/issues"
 
 [project.scripts]
 clausula = "clausula.cli:main"
+clausula-quant-mcp = "clausula.api.quant_mcp:main"
 clausula-daemon = "clausula.api.daemon:main"
 clausula-workspace = "clausula.api.workspace:main"
 

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "clausula-quant": {
+      "command": "python",
+      "args": [
+        "-m",
+        "clausula.api.quant_mcp"
+      ]
+    }
+  }
+}

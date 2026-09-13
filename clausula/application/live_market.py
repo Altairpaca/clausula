@@ -60,7 +60,8 @@ class MarketQueryService:
     def quote(self, symbol: str, *, timeout_seconds: float = 10,
               max_age_seconds: int = 60, provider: str | None = None) -> QuoteResult:
         instrument = InstrumentRef(symbol)
-        if not math.isfinite(timeout_seconds) or timeout_seconds <= 0 or max_age_seconds < 0:
+        if (not math.isfinite(timeout_seconds) or not 0 < timeout_seconds <= 30
+                or type(max_age_seconds) is not int or not 0 <= max_age_seconds <= 86400):
             raise ValueError('invalid query budget')
         if provider is not None and provider not in self.failures:
             raise ValueError('unknown provider')

@@ -1,0 +1,207 @@
+{
+  "started_at": "2026-09-13T02:16:06.333229+00:00",
+  "scope": "live provider through plugin-configured SDK client; not ordinary Chat",
+  "plugin_config_sha256": "70b93036ce6347987ff4fdccbcca402c1b71bc67bf7878352c5708fa67e8f5d0",
+  "forwarded_host_setting_names": [
+    "ALL_PROXY",
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "NO_PROXY",
+    "REQUESTS_CA_BUNDLE",
+    "SSL_CERT_FILE",
+    "all_proxy",
+    "http_proxy",
+    "https_proxy",
+    "no_proxy"
+  ],
+  "server_commit": "7e9d53e5db1fbb428108968230933f308152be92",
+  "working_tree_dirty": true,
+  "calls": [
+    {
+      "symbol": "563360.SH",
+      "is_error": false,
+      "result": {
+        "data": {
+          "instrument": {
+            "symbol": "563360.SH"
+          },
+          "observation": {
+            "provider": "tencent-public",
+            "provider_symbol": "sh563360",
+            "ts_event": "2026-09-11T08:15:00Z",
+            "ts_recv": "2026-09-13T02:16:15.792837Z",
+            "ts_query": "2026-09-13T02:16:06.943909Z",
+            "raw_sha256": "2239a66b6dd691c9e8fc742824c74452e0bdd4d7b8bc96944cb969565b54c600"
+          },
+          "last_px": "1.254",
+          "bid_px": "1.254",
+          "ask_px": "1.255",
+          "volume": null,
+          "turnover": null,
+          "volume_unit": "unknown"
+        },
+        "metadata": {
+          "schema_version": "1",
+          "attempts": [
+            {
+              "provider": "tencent-public",
+              "outcome": "success",
+              "elapsed_ms": 8852
+            }
+          ],
+          "provider": "tencent-public",
+          "freshness": "stale"
+        },
+        "error": null
+      },
+      "messages": [],
+      "quote_received": true
+    },
+    {
+      "symbol": "159905.SZ",
+      "is_error": false,
+      "result": {
+        "data": {
+          "instrument": {
+            "symbol": "159905.SZ"
+          },
+          "observation": {
+            "provider": "tencent-public",
+            "provider_symbol": "sz159905",
+            "ts_event": "2026-09-11T08:14:09Z",
+            "ts_recv": "2026-09-13T02:16:21.931569Z",
+            "ts_query": "2026-09-13T02:16:15.860857Z",
+            "raw_sha256": "eeec54e8bcc7151e47f48d42a8f6251f1fdc13e9fe3449272c6f70337548993e"
+          },
+          "last_px": "1.620",
+          "bid_px": "1.620",
+          "ask_px": "1.621",
+          "volume": null,
+          "turnover": null,
+          "volume_unit": "unknown"
+        },
+        "metadata": {
+          "schema_version": "1",
+          "attempts": [
+            {
+              "provider": "tencent-public",
+              "outcome": "success",
+              "elapsed_ms": 6071
+            }
+          ],
+          "provider": "tencent-public",
+          "freshness": "stale"
+        },
+        "error": null
+      },
+      "messages": [],
+      "quote_received": true
+    },
+    {
+      "symbol": "600519.SH",
+      "is_error": false,
+      "result": {
+        "data": {
+          "instrument": {
+            "symbol": "600519.SH"
+          },
+          "observation": {
+            "provider": "tencent-public",
+            "provider_symbol": "sh600519",
+            "ts_event": "2026-09-11T08:15:00Z",
+            "ts_recv": "2026-09-13T02:16:27.844194Z",
+            "ts_query": "2026-09-13T02:16:21.990248Z",
+            "raw_sha256": "908368bef1c397322075253e66e725dac072d679b3052d20f884c79fe6d80eb4"
+          },
+          "last_px": "1275.16",
+          "bid_px": "1275.16",
+          "ask_px": "1276.00",
+          "volume": null,
+          "turnover": null,
+          "volume_unit": "unknown"
+        },
+        "metadata": {
+          "schema_version": "1",
+          "attempts": [
+            {
+              "provider": "tencent-public",
+              "outcome": "success",
+              "elapsed_ms": 5854
+            }
+          ],
+          "provider": "tencent-public",
+          "freshness": "stale"
+        },
+        "error": null
+      },
+      "messages": [],
+      "quote_received": true
+    },
+    {
+      "symbol": "000001.SZ",
+      "is_error": false,
+      "result": {
+        "data": {
+          "instrument": {
+            "symbol": "000001.SZ"
+          },
+          "observation": {
+            "provider": "tencent-public",
+            "provider_symbol": "sz000001",
+            "ts_event": "2026-09-11T08:14:54Z",
+            "ts_recv": "2026-09-13T02:16:34.115417Z",
+            "ts_query": "2026-09-13T02:16:27.902045Z",
+            "raw_sha256": "b7da6c10f212fda20da75403e86c07834803d27bbccadc3030307b58a3802f28"
+          },
+          "last_px": "11.74",
+          "bid_px": "11.74",
+          "ask_px": "11.75",
+          "volume": null,
+          "turnover": null,
+          "volume_unit": "unknown"
+        },
+        "metadata": {
+          "schema_version": "1",
+          "attempts": [
+            {
+              "provider": "tencent-public",
+              "outcome": "success",
+              "elapsed_ms": 6213
+            }
+          ],
+          "provider": "tencent-public",
+          "freshness": "stale"
+        },
+        "error": null
+      },
+      "messages": [],
+      "quote_received": true
+    }
+  ],
+  "server_info": {
+    "name": "clausula-quant",
+    "title": null,
+    "version": "0.1.0-quant-plugin.1",
+    "websiteUrl": null,
+    "icons": null
+  },
+  "tools": [
+    "market.provider_health",
+    "market.quote"
+  ],
+  "provider_health": {
+    "items": [
+      {
+        "provider": "tencent-public",
+        "upstream": "qt.gtimg.cn",
+        "capabilities": [
+          "quote"
+        ],
+        "consecutive_failures": 0,
+        "circuit_open": false
+      }
+    ]
+  },
+  "finished_at": "2026-09-13T02:16:34.269705+00:00",
+  "all_requested_quotes_received": true
+}

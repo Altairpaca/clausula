@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, feat/quant-data-foundation]
 
 permissions:
   contents: read
@@ -36,7 +36,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pytest build jsonschema
-          python -m pip install -e ".[research,quant]"
+          python -m pip install -e ".[research,quant,mcp]"
       - name: Test
         run: python -m pytest -q
       - name: Compile
