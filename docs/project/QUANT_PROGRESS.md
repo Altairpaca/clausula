@@ -90,3 +90,46 @@ added explicit trade quantity units and tightened generated schema patterns.
 Focused regression after review includes tests for those two fixes. Packaging is
 checked separately from source checkout tests. GitHub PR #76 contains this work;
 main and the existing release blockers remain unchanged.
+
+## Plugin integration iteration (#77)
+
+Branch `feat/quant-plugin-mcp` builds on #76 without modifying the ledger Store.
+The official MCP SDK now projects a shared read-only registry over stdio and
+loopback Streamable HTTP. A host-selected archive enables seven tools: quote,
+provider health, dataset list/describe, factor list/history/snapshot. Model-callable
+schemas do not accept filesystem paths, roots, permission profiles, SQL or orders.
+Reference factor outputs pin the actual implementation source SHA256, not only a
+release label. Reads/results/pages and quote budgets are bounded.
+
+Actual SDK-client tests cover separate stdio processes and TCP HTTP initialization,
+discovery/calls, reference factor values, unavailable tools, unexpected inputs,
+invalid dataset IDs and Host-header rejection. Synthetic fixtures are explicitly
+not live source acceptance. Plugin and Skill validators pass. A deterministic ZIP
+builder supports local executable wiring and a supplied real Chat registration ID;
+synthetic registration IDs are used only in packaging tests.
+
+See `PLUGIN_DELIVERY.md` for the product acceptance ladder, installation commands,
+Linux service recipe, secure tunnel requirements and ordinary Chat evaluation set.
+No target persistent host, tunnel identity/runtime credential, or actual registered
+Chat app is available in this session. Hence no ordinary Chat installation or live
+all-A-share coverage is claimed. Work continues in the active workspace against
+#77. The mistakenly created daily schedule was disabled at the owner's direction;
+it does not replace implementation or ordinary Chat acceptance.
+
+Live environment check on 2026-09-13: the plugin-configured stdio SDK client
+initially failed immediately because its filtered child environment omitted the
+host proxy/certificate settings. The probe now explicitly forwards only transport,
+certificate and selected archive variables; it never prints their values. After
+that change, all four requested quotes (563360.SH, 159905.SZ, 600519.SH, 000001.SZ)
+were returned with source hashes and event/receive/query times. All were correctly
+marked stale against the 60-second threshold. This is weekend source receipt,
+not trading-hours latency or entitlement acceptance. Both reports are retained in
+`docs/evidence/plugin-20260913/`; they identify the foundation commit plus a dirty
+working tree because they were captured before this PR's first commit.
+
+Local regression: 268 passed, with the three previously failing host bubblewrap
+namespace tests deselected; the later environment-forwarding regression passed
+separately. Real stdio and TCP HTTP SDK calls and plugin/Skill validation passed.
+Browser inspection reached ChatGPT Plugins but showed an unauthenticated session;
+ordinary Chat registration still needs secure user authentication and a reachable
+authenticated service connection. No registered app ID has been invented.

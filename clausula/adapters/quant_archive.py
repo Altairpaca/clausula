@@ -73,8 +73,9 @@ class ArchivedDataset:
 
 
 class QuantArchive:
-    def __init__(self, root: str | Path):
+    def __init__(self, root: str | Path, *, max_read_bytes: int | None = None):
         self.root = Path(root)
+        self.max_read_bytes = max_read_bytes
 
     def publish(self, bars: tuple[Bar, ...], raw_payloads: dict[str, bytes], *,
                 code_version: str) -> str:
@@ -157,6 +158,10 @@ class QuantArchive:
         if str(UUID(dataset_id)) != dataset_id:
             raise ValueError('canonical dataset UUID required')
         directory = self.root / dataset_id
+        if self.max_read_bytes is not None:
+            total = sum(p.stat().st_size for p in directory.rglob('*') if p.is_file())
+            if total > self.max_read_bytes:
+                raise ValueError('dataset exceeds this server read budget')
         manifest = json.loads((directory / 'manifest.json').read_bytes())
         content = (directory / 'bars.json').read_bytes()
         content_hash = digest(content)

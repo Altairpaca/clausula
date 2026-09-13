@@ -18,8 +18,8 @@ def build_market_registry(service: MarketQueryService) -> CapabilityRegistry:
     }
     registry.register(CapabilitySpec(
         name='market.quote', description='Best-effort public quote with source and freshness evidence.',
-        input_schema=object_schema({'symbol': {'type': 'string'},
-            'timeout_seconds': {'type': 'integer'}, 'max_age_seconds': {'type': 'integer'},
+        input_schema=object_schema({'symbol': {'type': 'string', 'maxLength': 16},
+            'timeout_seconds': {'type': 'integer', 'minimum': 1, 'maximum': 30}, 'max_age_seconds': {'type': 'integer', 'minimum': 0, 'maximum': 86400},
             'provider': {'type': 'string'}}, required=('symbol',)),
         output_schema=quote_output, mode='read', deterministic=False,
         side_effect=SideEffect.EXTERNAL_READ, permissions=('market:read', 'network:read'),

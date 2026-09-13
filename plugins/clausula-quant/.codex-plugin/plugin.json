@@ -1,0 +1,31 @@
+{
+  "name": "clausula-quant",
+  "version": "0.1.0",
+  "description": "Read-only CN/HK quotes and versioned daily factor research.",
+  "author": {
+    "name": "Altair Li",
+    "url": "https://github.com/Altairpaca"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Clausula Quant",
+    "shortDescription": "Query quotes and reproducible daily factors.",
+    "longDescription": "Source-qualified public quotes and exact versioned daily research through Clausula services.",
+    "developerName": "Altair Li",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "查看 563360.SH 的报价及数据时间",
+      "列出可用的数据集与基础因子"
+    ]
+  },
+  "mcpServers": "./.mcp.json",
+  "repository": "https://github.com/Altairpaca/clausula",
+  "license": "MIT",
+  "keywords": [
+    "market-data",
+    "quant",
+    "mcp",
+    "research"
+  ]
+}

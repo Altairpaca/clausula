@@ -1,0 +1,123 @@
+{
+  "started_at": "2026-09-13T02:14:14.229976+00:00",
+  "scope": "live provider through plugin-configured SDK client; not ordinary Chat",
+  "plugin_config_sha256": "70b93036ce6347987ff4fdccbcca402c1b71bc67bf7878352c5708fa67e8f5d0",
+  "server_commit": "7e9d53e5db1fbb428108968230933f308152be92",
+  "working_tree_dirty": true,
+  "calls": [
+    {
+      "symbol": "563360.SH",
+      "is_error": true,
+      "result": {
+        "data": null,
+        "metadata": {
+          "schema_version": "1",
+          "attempts": [
+            {
+              "provider": "tencent-public",
+              "outcome": "unavailable",
+              "elapsed_ms": 4
+            }
+          ],
+          "provider": null,
+          "freshness": "unknown"
+        },
+        "error": "unavailable"
+      },
+      "messages": [],
+      "quote_received": false
+    },
+    {
+      "symbol": "159905.SZ",
+      "is_error": true,
+      "result": {
+        "data": null,
+        "metadata": {
+          "schema_version": "1",
+          "attempts": [
+            {
+              "provider": "tencent-public",
+              "outcome": "unavailable",
+              "elapsed_ms": 0
+            }
+          ],
+          "provider": null,
+          "freshness": "unknown"
+        },
+        "error": "unavailable"
+      },
+      "messages": [],
+      "quote_received": false
+    },
+    {
+      "symbol": "600519.SH",
+      "is_error": true,
+      "result": {
+        "data": null,
+        "metadata": {
+          "schema_version": "1",
+          "attempts": [
+            {
+              "provider": "tencent-public",
+              "outcome": "unavailable",
+              "elapsed_ms": 0
+            }
+          ],
+          "provider": null,
+          "freshness": "unknown"
+        },
+        "error": "unavailable"
+      },
+      "messages": [],
+      "quote_received": false
+    },
+    {
+      "symbol": "000001.SZ",
+      "is_error": true,
+      "result": {
+        "data": null,
+        "metadata": {
+          "schema_version": "1",
+          "attempts": [
+            {
+              "provider": "tencent-public",
+              "outcome": "unavailable",
+              "elapsed_ms": 0
+            }
+          ],
+          "provider": null,
+          "freshness": "unknown"
+        },
+        "error": "unavailable"
+      },
+      "messages": [],
+      "quote_received": false
+    }
+  ],
+  "server_info": {
+    "name": "clausula-quant",
+    "title": null,
+    "version": "0.1.0-quant-plugin.1",
+    "websiteUrl": null,
+    "icons": null
+  },
+  "tools": [
+    "market.provider_health",
+    "market.quote"
+  ],
+  "provider_health": {
+    "items": [
+      {
+        "provider": "tencent-public",
+        "upstream": "qt.gtimg.cn",
+        "capabilities": [
+          "quote"
+        ],
+        "consecutive_failures": 3,
+        "circuit_open": true
+      }
+    ]
+  },
+  "finished_at": "2026-09-13T02:14:15.063813+00:00",
+  "all_requested_quotes_received": false
+}
