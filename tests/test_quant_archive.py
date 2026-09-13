@@ -118,3 +118,17 @@ def test_overlap_uses_instants_including_fractional_seconds(tmp_path):
     second = replace(bars()[1], start='2026-09-01T07:00:00Z')
     with pytest.raises(ValueError, match='overlapping'):
         QuantArchive(tmp_path).publish((first, second), {HASH: RAW}, code_version='test-sha')
+
+
+def test_factor_reference_ignores_ambient_rounding():
+    from decimal import ROUND_FLOOR
+    inputs = tuple(replace(b, open=D(p), high=D(p), low=D(p), close=D(p))
+                   for b, p in zip(bars(), ['1', '3', '7', '11']))
+    def run():
+        return daily_factors(inputs, dataset_id='synthetic', dataset_sha256=HASH,
+                             code_version='test-sha', lookback=2)
+    expected = run()
+    with localcontext() as context:
+        context.rounding = ROUND_FLOOR
+        context.prec = 5
+        assert run() == expected

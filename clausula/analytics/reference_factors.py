@@ -5,7 +5,7 @@ Signals become available only after the completed bar end and local reception.
 """
 from collections import defaultdict
 from datetime import datetime
-from decimal import Decimal, localcontext
+from decimal import Context, Decimal, ROUND_HALF_EVEN, localcontext
 import hashlib
 import json
 from uuid import uuid5, NAMESPACE_URL
@@ -31,8 +31,7 @@ def daily_factors(bars: tuple[Bar, ...], *, dataset_id: str, dataset_sha256: str
         if cutoff is None or available <= cutoff:
             groups[bar.instrument.symbol].append(bar)
     rows = []
-    with localcontext() as context:
-        context.prec = 34
+    with localcontext(Context(prec=34, rounding=ROUND_HALF_EVEN)):
         for symbol, group in sorted(groups.items()):
             group.sort(key=lambda bar: bar.start)
             if len({b.start for b in group}) != len(group):
